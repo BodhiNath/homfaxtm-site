@@ -31,7 +31,7 @@ def mailto(subject):
 
 # dead destinations -> email, with a subject the inbox can triage on
 LINKS = {
-    '/report.html':       mailto("Property Report Request"),
+    '/report.html':       "property-report.html",
     '/contact.html':      mailto("Contact HomFax"),
     '/contractors.html':  mailto("Contractor Network Inquiry"),
     '/siu.html':          mailto("SIU / Claim Verification Inquiry"),
