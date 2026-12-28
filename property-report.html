@@ -37,7 +37,7 @@ details{border-top:1px solid var(--line);padding:16px 0}summary{font-weight:600;
 </div></section>
 <section id="pricing"><div class="w"><h2>Two ways to buy</h2><div class="price">
 <div class="card"><h3>One report</h3><div class="amt">$20</div><ul><li>One address, the complete report</li><li>PDF with clickable sections</li><li>No subscription</li></ul><button class="btn" data-plan="single">Order one report</button></div>
-<div class="card"><h3>Unlimited reports</h3><div class="amt">$35 <small>per month</small></div><ul><li>As many addresses as your company needs</li><li>The same complete report every time</li><li>Pays for itself on the second report each month</li></ul><button class="btn" data-plan="unlimited">Start unlimited</button></div></div>
+<div class="card"><h3>Unlimited reports</h3><div class="amt">$35 <small>per month</small></div><ul><li>As many addresses as your company needs</li><li>The same complete report every time</li><li>Pays for itself on the second report each month</li><li>$35 charged when you sign up, then $35 on the 1st of every month until canceled</li></ul><button class="btn" data-plan="unlimited">Start unlimited</button></div></div>
 <p class="fine">Unlimited covers one company's own work. Reports may be shared with clients, contractors and carriers, but not resold as a separate service.</p>
 <h2 style="margin-top:56px">One price instead of several</h2><div class="tw"><table><thead><tr><th>What you need</th><th>Typical published price</th><th>All-in-One Report</th></tr></thead><tbody><tr><td>Roof measurement report</td><td>$9 to $87</td><td>Included</td></tr><tr><td>Hail report for one address</td><td>$9.95 to $39</td><td>Included</td></tr><tr><td>Wind history, replacement scope, materials list, city code</td><td>Varies by provider</td><td>Included</td></tr><tr><td><b>Price</b></td><td><b>Separate purchases</b></td><td><b>$20 for all of it</b></td></tr></tbody></table></div><p class="fine">Price ranges are from provider pages and published reviews checked in December 2026. Some low prices need a paid plan. Products differ in detail and accuracy.</p></div></section>
 <section id="order" style="background:var(--soft)"><div class="w"><h2>Order a report</h2><p>Send us the address. We confirm we can cover it before you pay anything, then email you a payment link.</p>
@@ -85,7 +85,7 @@ details{border-top:1px solid var(--line);padding:16px 0}summary{font-weight:600;
 <script>
 /* CHECKOUT: paste payment links here to send buyers straight to payment. While empty, buttons go to the email order form.
    Each checkout page must ask for the property address. */
-const CHECKOUT={single:"",unlimited:""};
+const CHECKOUT={single:"",unlimited:"https://square.link/u/9fvMVZwl"};
 const form=document.getElementById('orderForm'),msg=document.getElementById('msg');
 document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>{
   const u=CHECKOUT[b.dataset.plan];if(u){location.href=u;return;}
