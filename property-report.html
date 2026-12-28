@@ -37,14 +37,14 @@ details{border-top:1px solid var(--line);padding:16px 0}summary{font-weight:600;
 </div></section>
 <section id="pricing"><div class="w"><h2>Two ways to buy</h2><div class="price">
 <div class="card"><h3>One report</h3><div class="amt">$20</div><ul><li>One address, the complete report</li><li>PDF with clickable sections</li><li>No subscription</li></ul><button class="btn" data-plan="single">Order one report</button></div>
-<div class="card"><h3>Unlimited reports</h3><div class="amt">$35 <small>per month</small></div><ul><li>As many addresses as your company needs</li><li>The same complete report every time</li><li>Pays for itself on the second report each month</li><li>$35 charged when you sign up, then $35 on the 1st of every month until canceled</li></ul><button class="btn" data-plan="unlimited">Start unlimited</button></div></div>
+<div class="card"><h3>Unlimited reports</h3><div class="amt">$35 <small>per month</small></div><ul><li>As many addresses as your company needs</li><li>The same complete report every time</li><li>Order any time from your <a href="order-report.html">subscriber page</a></li><li>Pays for itself on the second report each month</li><li>$35 charged when you sign up, then $35 on the 1st of every month until canceled</li></ul><button class="btn" data-plan="unlimited">Start unlimited</button></div></div>
 <p class="fine">Unlimited covers one company's own work. Reports may be shared with clients, contractors and carriers, but not resold as a separate service.</p>
 <h2 style="margin-top:56px">One price instead of several</h2><div class="tw"><table><thead><tr><th>What you need</th><th>Typical published price</th><th>All-in-One Report</th></tr></thead><tbody><tr><td>Roof measurement report</td><td>$9 to $87</td><td>Included</td></tr><tr><td>Hail report for one address</td><td>$9.95 to $39</td><td>Included</td></tr><tr><td>Wind history, replacement scope, materials list, city code</td><td>Varies by provider</td><td>Included</td></tr><tr><td><b>Price</b></td><td><b>Separate purchases</b></td><td><b>$20 for all of it</b></td></tr></tbody></table></div><p class="fine">Price ranges are from provider pages and published reviews checked in December 2026. Some low prices need a paid plan. Products differ in detail and accuracy.</p></div></section>
-<section id="order" style="background:var(--soft)"><div class="w"><h2>Order a report</h2><p>Enter the property address to order. You pay through Square, and if we cannot cover your address, we refund your order in full.</p>
+<section id="order" style="background:var(--soft)"><div class="w"><h2>Order a report</h2><p>Enter the property address, then pay through Square. We review every report and email it to you, usually within one business day. If we cannot cover your address, we refund your order in full.</p>
 <form id="orderForm"><label class="full">What would you like?<select name="plan"><option value="single">One report, $20</option><option value="unlimited">Unlimited reports, $35 per month</option></select></label>
-<label class="full">Property address<input name="address" required autocomplete="street-address" placeholder="Street, city, state, ZIP"></label>
+<label class="full">Property address<input name="address" required autocomplete="street-address" placeholder="123 Main St, Dallas, TX 75201"></label>
 <label>Your name<input name="name" required autocomplete="name"></label><label>Your email<input name="email" type="email" required autocomplete="email"></label>
-<button class="btn" id="orderBtn">Order now</button></form><p class="msg" role="status" id="msg"></p><p id="payNow" hidden><a class="btn" href="https://square.link/u/SuxSgeQB" target="_blank" rel="noopener">Pay $20 on Square</a></p><p class="fine"><span id="orderHow">Payment is handled by Square.</span> You can also call <a href="tel:+18444663290">(844) 466-3290</a>.</p></div></section>
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px"><button class="btn" id="orderBtn">Order now</button></form><p class="msg" role="status" id="msg"></p><p id="payNow" hidden><a class="btn" href="https://square.link/u/SuxSgeQB">Pay $20 on Square</a></p><p class="fine"><span id="orderHow">Payment is handled by Square.</span> Already a subscriber? <a href="order-report.html">Order your reports here</a>. We use your details to make and send your report (<a href="privacy.html">privacy</a>). You can also call <a href="tel:+18444663290">(844) 466-3290</a>.</p></div></section>
 <section><div class="w"><h2 style="margin-bottom:20px">Questions</h2>
 <details open><summary>Does the report prove my roof has storm damage?</summary><p>No. It shows which storms passed over or near the address and how large the hail was estimated to be. Only an on-site inspection can confirm damage, and only your insurer decides coverage.</p></details>
 <details><summary>Where do the measurements come from?</summary><p>From federal aerial laser surveys (LiDAR), which measure the roof's shape and pitch directly. The survey date is printed in the report. If no usable survey covers an address, the report says what was used instead.</p></details>
@@ -83,35 +83,28 @@ details{border-top:1px solid var(--line);padding:16px 0}summary{font-weight:600;
   </div>
 </footer>
 <script>
-/* One report: the report-checkout service opens a fresh Square checkout with the address attached.
-   Unlimited: paste a Square Dashboard link in UNLIMITED_LINK. While empty, those orders go by email. */
-const CHECKOUT_URL="https://gbvcbhznhxvsueahzamm.supabase.co/functions/v1/report-checkout";
+/* One report: save the address first, then pay on Square. The report job matches the two by email. */
+const ORDER_URL="https://gbvcbhznhxvsueahzamm.supabase.co/functions/v1/report-order";
 const UNLIMITED_LINK="https://square.link/u/9fvMVZwl";
-const form=document.getElementById('orderForm'),msg=document.getElementById('msg'),go=document.getElementById('orderBtn'),how=document.getElementById('orderHow'),pay=document.getElementById('payNow');
-function sync(){pay.hidden=true;const one=form.plan.value==='single'||!!UNLIMITED_LINK;go.disabled=false;go.textContent=one?'Order now':'Email my order';
-  how.textContent=one?'Payment is handled by Square.':'This opens your email app with the order filled in.';}
-form.plan.addEventListener('change',()=>{msg.textContent='';sync();});
-addEventListener('pageshow',()=>{msg.textContent='';sync();
-  if(new URLSearchParams(location.search).get('order')==='received'){msg.textContent='Thank you. Square emails your receipt once payment goes through, and we will email your report. Questions? Email homfaxtm@homfaxtm.com.';document.getElementById('order').scrollIntoView();}});
+const form=document.getElementById('orderForm'),msg=document.getElementById('msg'),go=document.getElementById('orderBtn'),pay=document.getElementById('payNow');
+const single=()=>form.plan.value==='single';
+function sync(){pay.hidden=true;msg.textContent='';go.disabled=false;go.textContent=single()?'Continue to payment':'Subscribe on Square';
+  form.querySelectorAll('[name=address],[name=name],[name=email]').forEach(f=>{f.disabled=!single();f.closest('label').hidden=!single();});}
+form.addEventListener('input',()=>{if(!pay.hidden)sync();});
+form.plan.addEventListener('change',sync);
+addEventListener('pageshow',()=>{sync();
+  if(new URLSearchParams(location.search).get('order')==='received'){msg.textContent='Thank you. Square emails your receipt, and we will email your report. Questions? Email homfaxtm@homfaxtm.com.';document.getElementById('order').scrollIntoView();}});
 document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>{
-  if(b.dataset.plan==='unlimited'&&UNLIMITED_LINK){location.href=UNLIMITED_LINK;return;}
-  form.plan.value=b.dataset.plan;msg.textContent='';sync();document.getElementById('order').scrollIntoView();form.address.focus({preventScroll:true});}));
+  if(b.dataset.plan==='unlimited'){location.href=UNLIMITED_LINK;return;}
+  form.plan.value='single';sync();document.getElementById('order').scrollIntoView();form.address.focus({preventScroll:true});}));
 form.addEventListener('submit',async e=>{e.preventDefault();
-  if(form.plan.value==='unlimited'&&UNLIMITED_LINK){location.href=UNLIMITED_LINK;return;}
-  const address=form.address.value.trim(),name=form.elements.name.value.trim(),email=form.email.value.trim();
-  if(form.plan.value==='single'){
-    go.disabled=true;go.textContent='Opening checkout…';msg.textContent='';
-    try{
-      const r=await fetch(CHECKOUT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({address,name,email})});
-      const d=await r.json();
-      if(r.ok&&/^https:\/\/(square\.link|checkout\.square\.site)\//.test(d.url)){location.href=d.url;return;}
-      if(r.status===400){sync();msg.textContent='Please check the full property address and your email, then try again.';return;}
-    }catch(_){}
-    sync(); /* checkout could not open: fall through to an email order */
-  }
-  const plan=form.plan.options[form.plan.selectedIndex].text;
-  const body=['All-in-One Property Report order','','Plan: '+plan,'Property: '+address,'Name: '+name,'Email: '+email,'','Sent from homfaxtm.com'].join('\n');
-  location.href='mailto:homfaxtm@homfaxtm.com?subject='+encodeURIComponent('Property Report Order: '+plan)+'&body='+encodeURIComponent(body);
-  const one=form.plan.value==='single';pay.hidden=!one;
-  msg.textContent=(one?'Two steps to finish: 1. Press Send in your email app so we have the property address. 2. Pay below.':'You have not been charged. Press Send in your email app and we will reply with a Square payment link.')+' If your email did not open, email homfaxtm@homfaxtm.com or call (844) 466-3290.';});
+  if(!single()){location.href=UNLIMITED_LINK;return;}
+  const v=n=>form.elements[n].value.trim(),email=v('email');go.disabled=true;go.textContent='Saving…';msg.textContent='';
+  let status=0,d={};
+  try{const r=await fetch(ORDER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'single',address:v('address'),name:v('name'),email,website:v('website')})});status=r.status;d=await r.json();}catch(_){}
+  sync();
+  if(status===200&&d.ok){msg.textContent='Address saved (order '+d.ref+'). Last step: pay on Square, and enter '+email+' as your email there so we can match your payment.';pay.hidden=false;pay.querySelector('a').focus();}
+  else if(d.error==='address')msg.textContent='Please enter the full Texas address with commas, like: 123 Main St, Dallas, TX 75201';
+  else if(status===400)msg.textContent='Please check your name and email, then try again.';
+  else msg.textContent='We could not save your order, and you have not been charged. Please email homfaxtm@homfaxtm.com or call (844) 466-3290.';});
 </script></body></html>
