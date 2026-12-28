@@ -88,7 +88,7 @@ const ORDER_URL="https://gbvcbhznhxvsueahzamm.supabase.co/functions/v1/report-or
 const UNLIMITED_LINK="https://square.link/u/9fvMVZwl";
 const form=document.getElementById('orderForm'),msg=document.getElementById('msg'),go=document.getElementById('orderBtn'),pay=document.getElementById('payNow');
 const single=()=>form.plan.value==='single';
-function sync(){pay.hidden=true;msg.textContent='';go.disabled=false;go.textContent=single()?'Continue to payment':'Subscribe on Square';
+function sync(){pay.hidden=true;msg.textContent='';msg.style.color='';go.disabled=false;go.textContent=single()?'Continue to payment':'Subscribe on Square';
   form.querySelectorAll('[name=address],[name=name],[name=email]').forEach(f=>{f.disabled=!single();f.closest('label').hidden=!single();});}
 form.addEventListener('input',()=>{if(!pay.hidden)sync();});
 form.plan.addEventListener('change',sync);
@@ -103,7 +103,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();
   let status=0,d={};
   try{const r=await fetch(ORDER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'single',address:v('address'),name:v('name'),email,website:v('website')})});status=r.status;d=await r.json();}catch(_){}
   sync();
-  if(status===200&&d.ok){msg.textContent='Address saved (order '+d.ref+'). Last step: pay on Square, and enter '+email+' as your email there so we can match your payment.';pay.hidden=false;pay.querySelector('a').focus();}
+  if(status===200&&d.ok){msg.style.color='#1a5a16';msg.textContent='Address saved (order '+d.ref+'). Last step: pay on Square, and enter '+email+' as your email there so we can match your payment.';pay.hidden=false;pay.querySelector('a').focus();}
   else if(d.error==='address')msg.textContent='Please enter the full Texas address with commas, like: 123 Main St, Dallas, TX 75201';
   else if(status===400)msg.textContent='Please check your name and email, then try again.';
   else msg.textContent='We could not save your order, and you have not been charged. Please email homfaxtm@homfaxtm.com or call (844) 466-3290.';});

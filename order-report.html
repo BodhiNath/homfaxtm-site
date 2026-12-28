@@ -56,10 +56,10 @@ details{border-top:1px solid var(--line);padding:16px 0}summary{font-weight:600;
 </footer>
 <script>
 const f=document.getElementById('f'),b=document.getElementById('b'),m=document.getElementById('m'),done=document.getElementById('done');
-f.addEventListener('submit',async e=>{e.preventDefault();const v=n=>f.elements[n].value.trim(),address=v('address');b.disabled=true;b.textContent='Sending…';m.textContent='';let s=0,d={};
+f.addEventListener('submit',async e=>{e.preventDefault();const v=n=>f.elements[n].value.trim(),address=v('address');b.disabled=true;b.textContent='Sending…';m.textContent='';m.style.color='';let s=0,d={};
   try{const r=await fetch('https://gbvcbhznhxvsueahzamm.supabase.co/functions/v1/report-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'subscriber',address,email:v('email'),website:v('website')})});s=r.status;d=await r.json();}catch(_){}
   b.disabled=false;b.textContent='Order this report';
-  if(s===200&&d.ok){m.textContent='Order received. If this email has an active subscription, we will send the report there.';const li=document.createElement('li');li.textContent=address+' (order '+d.ref+')';done.prepend(li);f.address.value='';f.address.focus();}
+  if(s===200&&d.ok){m.style.color='#1a5a16';m.textContent='Order received. If this email has an active subscription, we will send the report there.';const li=document.createElement('li');li.textContent=address+' (order '+d.ref+')';done.prepend(li);f.address.value='';f.address.focus();}
   else if(d.error==='address')m.textContent='Please enter the full Texas address with commas, like: 123 Main St, Dallas, TX 75201';
   else if(s===400)m.textContent='Please check your email, then try again.';
   else if(s===429)m.textContent='That is the most orders we can take right now. Please try again later or call (844) 466-3290.';
