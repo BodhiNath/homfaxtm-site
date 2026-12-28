@@ -44,7 +44,7 @@ details{border-top:1px solid var(--line);padding:16px 0}summary{font-weight:600;
 <form id="orderForm"><label class="full">What would you like?<select name="plan"><option value="single">One report, $20</option><option value="unlimited">Unlimited reports, $35 per month</option></select></label>
 <label class="full">Property address<input name="address" required autocomplete="street-address" placeholder="Street, city, state, ZIP"></label>
 <label>Your name<input name="name" required autocomplete="name"></label><label>Your email<input name="email" type="email" required autocomplete="email"></label>
-<button class="btn" id="orderBtn">Order now</button></form><p class="msg" role="status" id="msg"></p><p class="fine"><span id="orderHow">Payment is handled by Square.</span> You can also call <a href="tel:+18444663290">(844) 466-3290</a>.</p></div></section>
+<button class="btn" id="orderBtn">Order now</button></form><p class="msg" role="status" id="msg"></p><p id="payNow" hidden><a class="btn" href="https://square.link/u/SuxSgeQB" target="_blank" rel="noopener">Pay $20 on Square</a></p><p class="fine"><span id="orderHow">Payment is handled by Square.</span> You can also call <a href="tel:+18444663290">(844) 466-3290</a>.</p></div></section>
 <section><div class="w"><h2 style="margin-bottom:20px">Questions</h2>
 <details open><summary>Does the report prove my roof has storm damage?</summary><p>No. It shows which storms passed over or near the address and how large the hail was estimated to be. Only an on-site inspection can confirm damage, and only your insurer decides coverage.</p></details>
 <details><summary>Where do the measurements come from?</summary><p>From federal aerial laser surveys (LiDAR), which measure the roof's shape and pitch directly. The survey date is printed in the report. If no usable survey covers an address, the report says what was used instead.</p></details>
@@ -87,8 +87,8 @@ details{border-top:1px solid var(--line);padding:16px 0}summary{font-weight:600;
    Unlimited: paste a Square Dashboard link in UNLIMITED_LINK. While empty, those orders go by email. */
 const CHECKOUT_URL="https://gbvcbhznhxvsueahzamm.supabase.co/functions/v1/report-checkout";
 const UNLIMITED_LINK="https://square.link/u/9fvMVZwl";
-const form=document.getElementById('orderForm'),msg=document.getElementById('msg'),go=document.getElementById('orderBtn'),how=document.getElementById('orderHow');
-function sync(){const one=form.plan.value==='single'||!!UNLIMITED_LINK;go.disabled=false;go.textContent=one?'Order now':'Email my order';
+const form=document.getElementById('orderForm'),msg=document.getElementById('msg'),go=document.getElementById('orderBtn'),how=document.getElementById('orderHow'),pay=document.getElementById('payNow');
+function sync(){pay.hidden=true;const one=form.plan.value==='single'||!!UNLIMITED_LINK;go.disabled=false;go.textContent=one?'Order now':'Email my order';
   how.textContent=one?'Payment is handled by Square.':'This opens your email app with the order filled in.';}
 form.plan.addEventListener('change',()=>{msg.textContent='';sync();});
 addEventListener('pageshow',()=>{msg.textContent='';sync();
@@ -112,5 +112,6 @@ form.addEventListener('submit',async e=>{e.preventDefault();
   const plan=form.plan.options[form.plan.selectedIndex].text;
   const body=['All-in-One Property Report order','','Plan: '+plan,'Property: '+address,'Name: '+name,'Email: '+email,'','Sent from homfaxtm.com'].join('\n');
   location.href='mailto:homfaxtm@homfaxtm.com?subject='+encodeURIComponent('Property Report Order: '+plan)+'&body='+encodeURIComponent(body);
-  msg.textContent='You have not been charged. Press Send in your email app and we will reply with a Square payment link. If it did not open, email homfaxtm@homfaxtm.com or call (844) 466-3290.';});
+  const one=form.plan.value==='single';pay.hidden=!one;
+  msg.textContent=(one?'Two steps to finish: 1. Press Send in your email app so we have the property address. 2. Pay below.':'You have not been charged. Press Send in your email app and we will reply with a Square payment link.')+' If your email did not open, email homfaxtm@homfaxtm.com or call (844) 466-3290.';});
 </script></body></html>
